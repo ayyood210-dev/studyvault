@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2447a8">
+<title>StudyVault</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="library" class="view">
+  <h1>StudyVault</h1>
+  <input id="search" type="search" placeholder="Search by file name" aria-label="Search">
+  <select id="sort" aria-label="Sort">
+    <option value="recent">Recently opened</option><option value="name">Name</option>
+    <option value="date">Date added</option><option value="size">Size</option><option value="progress">Progress</option>
+  </select>
+  <p id="status" role="status"></p>
+  <ul id="list"></ul>
+  <label class="fab">Add PDFs<input id="file" type="file" accept="application/pdf,.pdf" multiple hidden></label>
+</main>
+<main id="settings" class="view" hidden>
+  <h1>Settings</h1>
+  <button id="theme">Switch light / dark</button>
+  <button id="persist">Protect my storage</button>
+  <p id="usage"></p>
+  <p>To install: open Chrome’s ⋮ menu and choose “Add to Home screen” or “Install app”.</p>
+  <p>Your files stay on this phone. Clearing Chrome’s site data deletes them, and backup arrives in a later phase, so keep your original PDFs.</p>
+</main>
+<nav id="nav">
+  <button data-view="library" aria-current="page">📚<span>Library</span></button>
+  <button data-view="settings">⚙️<span>Settings</span></button>
+</nav>
+<section id="reader" hidden>
+  <header><button id="back">Back</button><b id="title"></b></header>
+  <div id="stage"><canvas id="canvas"></canvas></div>
+  <footer>
+    <button id="prev" aria-label="Previous page">‹</button>
+    <button id="pageno" aria-label="Go to page"></button>
+    <button id="next" aria-label="Next page">›</button>
+    <button id="out" aria-label="Zoom out">−</button>
+    <button id="in" aria-label="Zoom in">+</button>
+  </footer>
+</section>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+:root{--bg:#eef1f6;--card:#fff;--text:#172033;--muted:#5d687c;--accent:#2447a8;--on:#fff;--line:#d5dbe6;color-scheme:light}
+:root[data-theme=dark]{--bg:#111622;--card:#1b2232;--text:#e8ecf5;--muted:#99a4ba;--accent:#8aa8ff;--on:#0e1526;--line:#2c354a;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px}
+.view{padding:calc(16px + env(safe-area-inset-top)) 16px 150px;max-width:640px;margin:auto}
+h1{margin:0 0 14px;font-size:1.7rem}
+#search,#sort{width:100%;margin-bottom:8px}
+#list{list-style:none;padding:0;margin:0}
+.doc{display:flex;gap:12px;background:var(--card);border-radius:4px 14px 14px 4px;margin-bottom:10px;padding:10px;overflow:hidden}
+.spine{width:8px;border-radius:4px;flex:none;background:linear-gradient(var(--accent) var(--p),var(--line) var(--p))}
+.info{flex:1;min-width:0}
+.open{border:0;padding:0;background:none;text-align:start;width:100%;font-weight:600;overflow-wrap:anywhere}
+.doc small{display:block;color:var(--muted)}
+.actions button{min-height:36px;padding:4px 12px;margin:8px 8px 0 0;font-size:.85rem}
+.fab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));background:var(--accent);color:var(--on);padding:14px 22px;border-radius:30px;font-weight:600}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;font-size:.8rem;color:var(--muted)}
+nav [aria-current]{color:var(--accent);font-weight:700}
+#reader{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;z-index:2}
+header,footer{display:flex;gap:8px;align-items:center;padding:8px;background:var(--card)}
+header{padding-top:calc(8px + env(safe-area-inset-top))}
+header b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+footer{justify-content:center;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+#stage{flex:1;overflow:auto;padding:8px}
+canvas{display:block;margin:auto;background:#fff}
