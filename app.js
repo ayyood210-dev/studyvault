@@ -133,8 +133,7 @@ $('search').oninput = $('sort').onchange = refresh;
 for (const b of $('nav').children) b.onclick = async () => {
   for (const x of $('nav').children) x.removeAttribute('aria-current');
   b.setAttribute('aria-current', 'page');
-  $('library').hidden = b.dataset.view !== 'library';
-  $('settings').hidden = b.dataset.view !== 'settings';
+  for (const v of document.querySelectorAll('.view')) v.hidden = v.id !== b.dataset.view;
   const e = await navigator.storage?.estimate?.();
   if (e) $('usage').textContent = `Using ${mb(e.usage)} of about ${mb(e.quota)} available.`;
 };

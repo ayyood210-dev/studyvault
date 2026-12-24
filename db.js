@@ -1,10 +1,12 @@
 // Data layer. Future versions must only ADD stores/fields, never delete them.
 let db;
 const open = () => db ||= new Promise((ok, no) => {
-  const r = indexedDB.open('studyvault', 1);
+  const r = indexedDB.open('studyvault', 2);
   r.onupgradeneeded = () => {
-    r.result.createObjectStore('docs', { keyPath: 'id' });
-    r.result.createObjectStore('files');
+    const has = n => r.result.objectStoreNames.contains(n);
+    if (!has('docs')) r.result.createObjectStore('docs', { keyPath: 'id' });
+    if (!has('files')) r.result.createObjectStore('files');
+    if (!has('studies')) r.result.createObjectStore('studies', { keyPath: 'id' });
   };
   r.onsuccess = () => ok(r.result);
   r.onerror = () => no(r.error);
@@ -29,3 +31,6 @@ export const removeDoc = id => tx(['docs', 'files'], 'readwrite', t => {
   t.objectStore('docs').delete(id);
   t.objectStore('files').delete(id);
 });
+export const allStudies = () => tx('studies', 'readonly', t => t.objectStore('studies').getAll());
+export const putStudy = s => tx('studies', 'readwrite', t => t.objectStore('studies').put(s));
+export const removeStudy = id => tx('studies', 'readwrite', t => t.objectStore('studies').delete(id));

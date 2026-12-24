@@ -21,8 +21,20 @@
   <ul id="list"></ul>
   <label class="fab">Add PDFs<input id="file" type="file" accept="application/pdf,.pdf" multiple hidden></label>
 </main>
+<main id="study" class="view" hidden>
+  <div id="shome">
+    <h1>Study</h1>
+    <label class="pick">Generate from lecture PDF<input id="gen" type="file" accept="application/pdf,.pdf" hidden></label>
+    <label class="pick">Import study file<input id="imp" type="file" accept=".json,application/json" hidden></label>
+    <p id="smsg" role="status"></p>
+    <ul id="slist"></ul>
+  </div>
+  <div id="sview"></div>
+</main>
 <main id="settings" class="view" hidden>
   <h1>Settings</h1>
+  <p><label>Gemini API key (stays on this phone)<br><input id="key" type="password" autocomplete="off"></label></p>
+  <p>Generating sends the PDF to Google. On the free tier Google may use it to improve its products, so never upload patient data.</p>
   <button id="theme">Switch light / dark</button>
   <button id="persist">Protect my storage</button>
   <p id="usage"></p>
@@ -31,6 +43,7 @@
 </main>
 <nav id="nav">
   <button data-view="library" aria-current="page">📚<span>Library</span></button>
+  <button data-view="study">📝<span>Study</span></button>
   <button data-view="settings">⚙️<span>Settings</span></button>
 </nav>
 <section id="reader" hidden>
@@ -45,5 +58,6 @@
   </footer>
 </section>
 <script type="module" src="app.js"></script>
+<script type="module" src="study.js"></script>
 </body>
 </html>

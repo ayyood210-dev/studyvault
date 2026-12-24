@@ -24,3 +24,9 @@ header b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 footer{justify-content:center;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
 #stage{flex:1;overflow:auto;padding:8px}
 canvas{display:block;margin:auto;background:#fff}
+#key{width:100%}
+.pick{display:block;text-align:center;background:var(--accent);color:var(--on);padding:12px;border-radius:12px;margin-bottom:8px;font-weight:600}
+#slist{list-style:none;padding:0}
+#slist li{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+#slist li button:first-child{width:100%;text-align:start}
+.option{display:block;width:100%;text-align:start;margin-bottom:6px}
